@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商品主题分类管理台</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9dfeb;
+      --blue: #245bdb;
+      --green: #16805b;
+      --amber: #a15c00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    .sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      border: 1px solid #b7d8c8;
+      border-radius: 999px;
+      padding: 0 12px;
+      color: var(--green);
+      background: #f1fbf6;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(31, 41, 55, .06);
+    }
+    .panel h2 {
+      margin: 0;
+      padding: 14px 16px 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+    .body {
+      padding: 14px 16px 16px;
+    }
+    .steps {
+      display: grid;
+      gap: 0;
+    }
+    .step {
+      padding: 14px 0 16px;
+      border-top: 1px solid var(--line);
+    }
+    .step:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .step-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0 0 10px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    a.button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 0 12px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: 14px;
+    }
+    a.button.secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    a.button.warn {
+      background: #fff8eb;
+      border-color: #f3c77a;
+      color: #7a4300;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .metric {
+      min-height: 72px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      padding: 10px;
+    }
+    .metric .num {
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 850;
+    }
+    .metric .name {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    .rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .rule {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0 9px;
+      background: #f8fafc;
+      color: #475467;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .notice {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #f3c77a;
+      border-radius: 8px;
+      background: #fff8eb;
+      color: #7a4300;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    @media (max-width: 820px) {
+      header { display: block; }
+      .badge { margin-top: 12px; }
+      .layout { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .actions { display: grid; }
+      .actions > * { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>商品主题分类管理台</h1>
+        <div class="sub">飞书稳定入口：主题大表、上传工具、在线查重页集中管理。</div>
+      </div>
+      <span class="badge">飞书入口版</span>
+    </header>
+
+    <section class="layout">
+      <section class="panel">
+        <h2>三步流程</h2>
+        <div class="body">
+          <div class="steps">
+            <section class="step">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <div class="step-title">打开主题大表检查</div>
+              </div>
+              <p class="hint">新文件写入后，优先在主题分类大表中核对时间、商品 ID、主题、形态、图片和使用场景。</p>
+              <div class="actions">
+                <a class="button" href="https://soulapp.feishu.cn/sheets/GuVfsPdQxhoJyhtrOrkcQvJBnAd" target="_blank" rel="noopener">打开在线主题分类大表</a>
+              </div>
+            </section>
+
+            <section class="step">
+              <div class="step-head">
+                <span class="step-num">2</span>
+                <div class="step-title">上传并分类新商品</div>
+              </div>
+              <p class="hint">本地上传工具会解析 Excel、识别商品图片、自动主题分类，并同步写入主题分类大表。</p>
+              <div class="actions">
+                <a class="button warn" href="http://127.0.0.1:8799/" target="_blank" rel="noopener">打开上传工具</a>
+              </div>
+            </section>
+
+            <section class="step">
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <div class="step-title">检查在线查重页</div>
+              </div>
+              <p class="hint">上传工具发布成功后，在线查重页会使用最新商品库，用于上传或粘贴图片查找同款。</p>
+              <div class="actions">
+                <a class="button" href="https://soulapp.aiforce.cloud/app/app_4kdbsj0ubz8hu" target="_blank" rel="noopener">打开在线查重页</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>当前状态</h2>
+        <div class="body">
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="num">741</div>
+              <div class="name">主题大表商品行数</div>
+            </div>
+            <div class="metric">
+              <div class="num">719</div>
+              <div class="name">查重页图片索引</div>
+            </div>
+          </div>
+          <div class="rules">
+            <span class="rule">同 ID 只保留一条</span>
+            <span class="rule">保留最近月份</span>
+            <span class="rule">AB 同样式合并</span>
+            <span class="rule">花环按主题归类</span>
+            <span class="rule">区分花环/礼物</span>
+            <span class="rule">缺主题自动推断</span>
+          </div>
+          <div class="notice">
+            上传处理暂时依赖本地工具。电脑关机、休眠或本地服务关闭时，飞书入口仍可打开，但上传按钮需要先恢复本地服务。
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
