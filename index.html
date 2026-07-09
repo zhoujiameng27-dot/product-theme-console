@@ -127,7 +127,8 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    a.button {
+    a.button,
+    button.button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -140,13 +141,17 @@
       text-decoration: none;
       font-weight: 750;
       font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
     }
-    a.button.secondary {
+    a.button.secondary,
+    button.button.secondary {
       background: #fff;
       border-color: var(--line);
       color: var(--ink);
     }
-    a.button.warn {
+    a.button.warn,
+    button.button.warn {
       background: #fff8eb;
       border-color: #f3c77a;
       color: #7a4300;
@@ -233,7 +238,8 @@
               </div>
               <p class="hint">新文件写入后，优先在主题分类大表中核对时间、商品 ID、主题、形态、图片和使用场景。</p>
               <div class="actions">
-                <a class="button" href="https://soulapp.feishu.cn/sheets/GuVfsPdQxhoJyhtrOrkcQvJBnAd" target="_blank" rel="noopener">打开在线主题分类大表</a>
+                <a class="button" href="https://soulapp.feishu.cn/sheets/GuVfsPdQxhoJyhtrOrkcQvJBnAd">打开在线主题分类大表</a>
+                <button class="button secondary" type="button" data-copy-url="https://soulapp.feishu.cn/sheets/GuVfsPdQxhoJyhtrOrkcQvJBnAd">复制表格链接</button>
               </div>
             </section>
 
@@ -290,5 +296,22 @@
       </aside>
     </section>
   </main>
+  <script>
+    document.querySelectorAll("[data-copy-url]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const url = button.getAttribute("data-copy-url");
+        try {
+          await navigator.clipboard.writeText(url);
+          const oldText = button.textContent;
+          button.textContent = "已复制";
+          setTimeout(() => {
+            button.textContent = oldText;
+          }, 1400);
+        } catch (error) {
+          window.prompt("复制这个链接到浏览器或飞书中打开：", url);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
