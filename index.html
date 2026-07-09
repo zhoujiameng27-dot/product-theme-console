@@ -273,14 +273,15 @@
         <div class="body">
           <div class="metric-grid">
             <div class="metric">
-              <div class="num">741</div>
+              <div class="num" id="productRows">-</div>
               <div class="name">主题大表商品行数</div>
             </div>
             <div class="metric">
-              <div class="num">719</div>
+              <div class="num" id="imageCount">-</div>
               <div class="name">查重页图片索引</div>
             </div>
           </div>
+          <div class="notice" id="statusNote">正在读取本地上传工具状态。</div>
           <div class="rules">
             <span class="rule">同 ID 只保留一条</span>
             <span class="rule">保留最近月份</span>
@@ -313,6 +314,37 @@
         }
       });
     });
+
+    async function refreshLocalStatus() {
+      const productRows = document.getElementById("productRows");
+      const imageCount = document.getElementById("imageCount");
+      const statusNote = document.getElementById("statusNote");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const response = await fetch("http://127.0.0.1:8799/api/status", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        const data = await response.json();
+        productRows.textContent = data.product_rows || 0;
+        imageCount.textContent = data.embedded_images || 0;
+        const scenes = Object.entries(data.scene_counts || {})
+          .map(([name, count]) => `${name} ${count}`)
+          .join("，");
+        statusNote.textContent = scenes
+          ? `实时本地库：${scenes}`
+          : "实时本地库已连接，暂无场景数据。";
+      } catch (error) {
+        productRows.textContent = "未连接";
+        imageCount.textContent = "未连接";
+        statusNote.textContent = "本地上传工具未开启时，这里不能读取实时行数。请先打开上传工具。";
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    refreshLocalStatus();
   </script>
 </body>
 </html>
